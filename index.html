@@ -1,1132 +1,225 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="th">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kriangrit Boonsawa — Legal & AI Portfolio</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --navy:       #0d1f3c;
-      --navy-mid:   #1b3a6b;
-      --tech-bg:    #f0f4fa;
-      --white:      #ffffff;
-      --page-bg:    #f9f8f6;
-      --text:       #1e293b;
-      --muted:      #64748b;
-      --border:     #e2e8f0;
-      --accent:     #2563eb;
-      --accent-lt:  #eff6ff;
-      --nav-h:      60px;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: 'Inter', sans-serif;
-      background: var(--page-bg);
-      color: var(--text);
-      font-size: 15px;
-      line-height: 1.7;
-    }
-
-    /* ══════════════════════════════
-       NAV
-    ══════════════════════════════ */
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      height: var(--nav-h);
-      z-index: 100;
-      background: var(--white);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 48px;
-    }
-
-    .nav-logo {
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--navy);
-    }
-
-    .nav-links {
-      list-style: none;
-      display: flex;
-      gap: 36px;
-    }
-
-    .nav-links a {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--muted);
-      text-decoration: none;
-      transition: color 0.15s;
-    }
-
-    .nav-links a:hover { color: var(--text); }
-
-    /* ══════════════════════════════
-       HERO
-    ══════════════════════════════ */
-    #hero {
-      min-height: 100vh;
-      padding-top: var(--nav-h);
-      display: flex;
-      flex-direction: column;
-    }
-
-    /* — top split — */
-    .hero-panels {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      flex: 1;
-    }
-
-    .panel {
-      padding: 72px 56px 56px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 28px;
-    }
-
-    .panel-law  { background: var(--navy); }
-    .panel-tech { background: var(--tech-bg); }
-
-    .panel-label {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 4px;
-      text-transform: uppercase;
-    }
-
-    .panel-law  .panel-label { color: rgba(255,255,255,0.35); }
-    .panel-tech .panel-label { color: var(--muted); }
-
-    .panel-items {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .panel-items li {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      font-size: 17px;
-      font-weight: 500;
-    }
-
-    .panel-law  .panel-items li { color: rgba(255,255,255,0.88); }
-    .panel-tech .panel-items li { color: var(--text); }
-
-    .panel-items li .icon {
-      width: 32px;
-      height: 32px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 16px;
-      border-radius: 7px;
-      flex-shrink: 0;
-    }
-
-    .panel-law  .icon { background: rgba(255,255,255,0.08); }
-    .panel-tech .icon { background: var(--white); }
-
-    /* — bottom identity — */
-    .hero-identity {
-      background: var(--white);
-      border-top: 1px solid var(--border);
-      padding: 52px 56px 56px;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 16px;
-    }
-
-    .hero-eyebrow {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 1px;
-    }
-
-    .eyebrow-law  { color: var(--navy-mid); }
-    .eyebrow-sep  { color: var(--muted); }
-    .eyebrow-tech { color: var(--accent); }
-
-    .hero-name {
-      font-size: clamp(36px, 5.5vw, 60px);
-      font-weight: 800;
-      color: var(--text);
-      letter-spacing: -1.5px;
-      line-height: 1.05;
-    }
-
-    .hero-tagline {
-      font-size: 17px;
-      color: var(--muted);
-      font-weight: 400;
-      max-width: 520px;
-      line-height: 1.65;
-    }
-
-    .hero-ctas {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      padding-top: 8px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 12px 24px;
-      border-radius: 7px;
-      font-size: 14px;
-      font-weight: 600;
-      text-decoration: none;
-      transition: all 0.18s;
-      border: none;
-      cursor: pointer;
-    }
-
-    .btn-primary {
-      background: var(--navy);
-      color: var(--white);
-    }
-
-    .btn-primary:hover {
-      background: var(--navy-mid);
-      transform: translateY(-1px);
-      box-shadow: 0 6px 20px rgba(13,31,60,0.25);
-    }
-
-    .btn-outline {
-      background: transparent;
-      color: var(--text);
-      border: 1.5px solid var(--border);
-    }
-
-    .btn-outline:hover {
-      border-color: #94a3b8;
-      background: var(--page-bg);
-      transform: translateY(-1px);
-    }
-
-    /* ══════════════════════════════
-       SECTION SHARED
-    ══════════════════════════════ */
-    .section-wrap {
-      padding: 96px 56px;
-      max-width: 1000px;
-      margin: 0 auto;
-    }
-
-    .section-meta {
-      margin-bottom: 48px;
-    }
-
-    .section-eyebrow {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 3.5px;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 10px;
-    }
-
-    .section-heading {
-      font-size: clamp(26px, 3.5vw, 38px);
-      font-weight: 800;
-      color: var(--text);
-      letter-spacing: -0.5px;
-      line-height: 1.15;
-    }
-
-    .section-sub {
-      font-size: 15px;
-      color: var(--muted);
-      margin-top: 10px;
-      max-width: 540px;
-      line-height: 1.75;
-    }
-
-    .section-rule {
-      width: 40px;
-      height: 3px;
-      background: var(--navy);
-      border-radius: 2px;
-      margin-top: 20px;
-    }
-
-    /* ══════════════════════════════
-       ABOUT
-    ══════════════════════════════ */
-    #about { background: var(--page-bg); }
-
-    .about-body {
-      display: grid;
-      grid-template-columns: 3fr 2fr;
-      gap: 64px;
-      align-items: start;
-    }
-
-    .about-text p {
-      color: var(--muted);
-      line-height: 1.9;
-      font-size: 15px;
-      margin-bottom: 18px;
-    }
-
-    .about-text p:last-child { margin-bottom: 0; }
-
-    .about-text strong {
-      color: var(--text);
-      font-weight: 600;
-    }
-
-    .about-aside {
-      display: flex;
-      flex-direction: column;
-      gap: 28px;
-    }
-
-    .aside-block {}
-
-    .aside-label {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 10px;
-    }
-
-    .aside-stat {
-      font-size: 36px;
-      font-weight: 800;
-      color: var(--navy);
-      letter-spacing: -1px;
-      line-height: 1;
-    }
-
-    .aside-stat-sub {
-      font-size: 13px;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-
-    .aside-divider {
-      height: 1px;
-      background: var(--border);
-    }
-
-    /* ══════════════════════════════
-       PROJECTS
-    ══════════════════════════════ */
-    #projects { background: var(--white); }
-
-    .projects-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-    }
-
-    .pcard {
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 28px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      transition: box-shadow 0.2s, transform 0.2s;
-      background: var(--white);
-    }
-
-    .pcard:hover {
-      box-shadow: 0 12px 32px rgba(13,31,60,0.09);
-      transform: translateY(-3px);
-    }
-
-    .pcard-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-    }
-
-    .pcard-num {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      color: var(--muted);
-    }
-
-    .badge {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 3px 10px;
-      border-radius: 20px;
-      letter-spacing: 0.2px;
-    }
-
-    .badge.deployed { background: #dcfce7; color: #166534; }
-    .badge.in-dev   { background: #fef9c3; color: #854d0e; }
-    .badge.team     { background: #ede9fe; color: #5b21b6; }
-
-    .pcard-name {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--text);
-      line-height: 1.35;
-    }
-
-    .pcard-desc {
-      font-size: 13.5px;
-      color: var(--muted);
-      line-height: 1.75;
-      flex: 1;
-    }
-
-    .pcard-impact {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .impact-chip {
-      font-size: 12px;
-      font-weight: 600;
-      padding: 4px 12px;
-      background: var(--accent-lt);
-      color: var(--accent);
-      border-radius: 6px;
-    }
-
-    .pcard-stack {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-    }
-
-    .stack-tag {
-      font-size: 11.5px;
-      font-weight: 500;
-      padding: 3px 9px;
-      background: var(--page-bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 5px;
-    }
-
-    /* ══════════════════════════════
-       RESUME
-    ══════════════════════════════ */
-    #resume { background: var(--page-bg); }
-
-    .accordion { display: flex; flex-direction: column; gap: 10px; }
-
-    .acc-item {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-    }
-
-    .acc-trigger {
-      width: 100%;
-      padding: 18px 24px;
-      background: none;
-      border: none;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      text-align: left;
-      transition: background 0.15s;
-    }
-
-    .acc-trigger:hover { background: var(--page-bg); }
-
-    .acc-left {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .acc-icon {
-      width: 34px; height: 34px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 16px;
-      flex-shrink: 0;
-      background: var(--page-bg);
-    }
-
-    .acc-title {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .acc-sub {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .acc-arrow {
-      font-size: 14px;
-      color: var(--muted);
-      transition: transform 0.22s;
-      flex-shrink: 0;
-    }
-
-    .acc-item.open .acc-arrow { transform: rotate(180deg); }
-
-    .acc-body {
-      display: none;
-      padding: 4px 24px 24px;
-    }
-
-    .acc-item.open .acc-body { display: block; }
-
-    /* resume internals */
-    .rjob { padding-top: 20px; }
-    .rjob + .rjob {
-      margin-top: 20px;
-      padding-top: 20px;
-      border-top: 1px dashed var(--border);
-    }
-
-    .rjob-hd {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      flex-wrap: wrap;
-      gap: 4px;
-      margin-bottom: 10px;
-    }
-
-    .rjob-title   { font-size: 14px; font-weight: 700; color: var(--text); }
-    .rjob-company { font-size: 13px; font-weight: 500; color: var(--accent); margin-top: 2px; }
-    .rjob-period  { font-size: 12px; color: var(--muted); font-style: italic; white-space: nowrap; }
-
-    .rsub {
-      font-size: 11.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: var(--muted);
-      margin: 14px 0 8px;
-    }
-
-    .rul {
-      padding-left: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .rul li {
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.65;
-    }
-
-    .rul li::marker { color: var(--navy); }
-
-    .edu-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      flex-wrap: wrap;
-      gap: 4px;
-      padding: 14px 0;
-    }
-
-    .edu-row + .edu-row { border-top: 1px solid var(--border); }
-
-    .edu-deg  { font-size: 14px; font-weight: 600; color: var(--text); }
-    .edu-inst { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
-    .edu-yr   { font-size: 12px; color: var(--muted); font-style: italic; white-space: nowrap; }
-
-    .skill-rows { display: flex; flex-direction: column; gap: 14px; padding-top: 16px; }
-
-    .skill-row {
-      display: grid;
-      grid-template-columns: 100px 1fr;
-      gap: 12px;
-      align-items: start;
-    }
-
-    .skill-label {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--navy-mid);
-      padding-top: 3px;
-    }
-
-    .skill-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-
-    .skill-chip {
-      font-size: 12px;
-      font-weight: 500;
-      padding: 3px 10px;
-      background: var(--page-bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 5px;
-    }
-
-    /* ══════════════════════════════
-       CONTACT
-    ══════════════════════════════ */
-    #contact {
-      background: var(--navy);
-      padding: 80px 56px;
-    }
-
-    #contact .section-eyebrow  { color: rgba(255,255,255,0.40); }
-    #contact .section-heading  { color: var(--white); }
-    #contact .section-sub      { color: rgba(255,255,255,0.55); }
-    #contact .section-rule     { background: rgba(255,255,255,0.18); }
-
-    .contact-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 40px;
-    }
-
-    .contact-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 12px 22px;
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: 500;
-      color: rgba(255,255,255,0.80);
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.12);
-      text-decoration: none;
-      transition: all 0.18s;
-    }
-
-    .contact-chip:hover {
-      background: rgba(255,255,255,0.12);
-      color: var(--white);
-      transform: translateY(-2px);
-    }
-
-    .footer-foot {
-      margin-top: 56px;
-      padding-top: 24px;
-      border-top: 1px solid rgba(255,255,255,0.08);
-      font-size: 12px;
-      color: rgba(255,255,255,0.22);
-    }
-
-    /* ══════════════════════════════
-       RESPONSIVE
-    ══════════════════════════════ */
-    @media (max-width: 720px) {
-      nav { padding: 0 20px; }
-      .nav-links { display: none; }
-
-      .hero-panels { grid-template-columns: 1fr; }
-      .panel { padding: 40px 24px 32px; gap: 20px; }
-      .panel-law { order: 1; }
-      .panel-tech { order: 2; }
-      .panel-items li { font-size: 15px; }
-      .hero-identity { padding: 36px 24px 40px; }
-
-      .section-wrap { padding: 64px 24px; }
-
-      .about-body { grid-template-columns: 1fr; gap: 40px; }
-      .projects-grid { grid-template-columns: 1fr; }
-      .skill-row { grid-template-columns: 1fr; gap: 4px; }
-
-      #contact { padding: 56px 24px; }
-    }
-
-    /* ══════════════════════════════
-       PRINT
-    ══════════════════════════════ */
-    @media print {
-      nav, #hero, #about, #projects, #contact { display: none; }
-      #resume { display: block; }
-      .section-wrap { padding: 20px; }
-      .acc-trigger { display: none; }
-      .acc-body { display: block !important; padding: 0; }
-      .acc-item { border: none; background: none; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>เกรียงฤทธิ์ บุญสวา: พอร์ตโฟลิโองานกฎหมาย</title>
+<meta name="claude:search" content="A one-page legal portfolio in Thai for a Thai lawyer, covering law-office litigation work, in-house work at a life insurer, selected matters as cards with facts, role and outcome, and legal-tech tools he built. Plain navy and white design with a navy header band and a career timeline. Similar to a CV or lawyer's profile page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1626);--panel:light-dark(#f3f6fa,#15213a);--ink:light-dark(#13233f,#e8edf5);--mut:light-dark(#4f5d74,#9fb0c9);--rule:light-dark(#d3dbe6,#2a3a58);--acc:#1b3a6b;--acc2:light-dark(#1b3a6b,#8fb0e3);--navy:#13233f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Sarabun,"Leelawadee UI",Tahoma,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px}
+.w{max-width:1120px;margin:0 auto;padding:0 20px}
+.top{background:var(--navy);color:#fff}.top .w{padding:44px 20px 32px}.top .role{color:#c9d5e8}.top .lead b{color:#fff;text-decoration:underline;text-decoration-color:#8fb0e3}.top .creds li{background:transparent;border-color:#4a6290;color:#fff}
+header{padding:0}
+h1,h2.s,.case h3,.fit h3{font-weight:700}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.05;margin:0 0 10px;font-weight:700}
+.role{font-size:19px;color:var(--mut);margin:0 0 18px;max-width:60ch}
+.lead{font-size:18px;max-width:68ch;margin:0}
+.lead b{color:var(--acc2)}
+.creds{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none}
+.creds li{background:var(--panel);border:1px solid var(--rule);padding:6px 12px;border-radius:4px;font-size:14px}
+.tl{background:var(--panel);border-top:3px solid var(--ink);padding:22px 20px 18px;margin:8px 0 0}
+.tl h2{margin:0 0 14px;font-size:15px;font-weight:500;color:var(--mut)}
+.yrs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));font-size:13px;color:var(--mut);border-bottom:1px solid var(--rule);padding-bottom:4px;margin-bottom:8px}
+.row{position:relative;height:34px;margin:6px 0}
+.bar{position:absolute;top:0;bottom:0;border-radius:3px;padding:0 10px;display:flex;align-items:center;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.b1{background:var(--mut);color:var(--bg)}.b2{background:var(--ink);color:var(--bg)}.b3{background:var(--acc2);color:var(--bg)}
+.mark{position:absolute;top:2px;width:3px;height:30px;background:var(--acc2)}
+.ml{position:absolute;top:6px;font-size:13px;padding-left:8px;white-space:nowrap}
+.call{position:absolute;top:16px;width:28px;border-top:2px solid var(--acc2)}
+.call::before{content:"";position:absolute;left:-4px;top:-5px;width:8px;height:8px;border-radius:50%;background:var(--acc2)}
+.cl{position:absolute;top:6px;margin-left:34px;font-size:13px;white-space:nowrap}
+nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--rule);z-index:2}
+nav .scroll{display:flex;gap:4px;padding:8px 0;white-space:nowrap}
+nav a{color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:4px;font-size:15px}
+nav a:hover,nav a:focus-visible{background:var(--panel);outline:2px solid var(--acc)}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+section{padding:40px 0 8px}
+h2.s{font-size:clamp(26px,3.6vw,36px);line-height:1.1;margin:0 0 6px}
+.sub{color:var(--mut);margin:0 0 22px;max-width:68ch}
+.job{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:20px;border-top:1px solid var(--rule);padding:20px 0}
+.job .when{color:var(--mut);font-size:15px}
+.job h3{margin:0 0 4px;font-size:20px}
+.job .org{color:var(--mut);margin:0 0 10px}
+ul.d{margin:0;padding-left:20px}ul.d li{margin:4px 0}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px}
+.case{background:var(--panel);border:1px solid var(--rule);padding:20px;display:flex;flex-direction:column}
+.tag{font-size:13px;color:var(--acc2);font-weight:500;margin:0 0 6px}
+.case h3{margin:0 0 12px;font-size:20px;line-height:1.25}
+.case dl{margin:0}
+.case dt{font-size:13px;color:var(--mut);font-weight:500;margin-top:10px}
+.case dd{margin:2px 0 0}
+.case .out{margin-top:auto;padding-top:12px}
+.case .out dd{font-weight:500}
+.tools{border-top:3px solid var(--ink)}
+.tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,150px);gap:16px;border-bottom:1px solid var(--rule);padding:18px 0}
+.tool h3{margin:0 0 6px;font-size:19px}
+.tool p{margin:0 0 8px;max-width:72ch}
+.flow{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0;padding:0;list-style:none;font-size:14px}
+.flow li{background:var(--bg);border:1px solid var(--rule);padding:3px 9px;border-radius:3px}
+.flow li+li::before{content:"→ ";color:var(--acc2)}
+.st{font-size:14px;font-weight:500;text-align:end}
+.st span{display:inline-block;padding:4px 10px;border-radius:3px}
+.live{background:var(--acc);color:#fff}.dev{border:1px solid var(--ink)}.proto{border:1px dashed var(--mut);color:var(--mut)}
+.fit{background:var(--ink);color:var(--bg);padding:28px 24px;margin-top:8px}
+.fit h3{margin:0 0 12px;font-size:22px}
+.fit ul{margin:0;padding-left:20px;columns:2 280px;column-gap:32px}
+.fit li{margin:0 0 8px;break-inside:avoid}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.q{background:var(--panel);border-left:4px solid var(--acc);padding:18px 20px}
+.q h3{margin:0 0 8px;font-size:18px}.q p{margin:0}
+table{border-collapse:collapse;width:100%;background:var(--panel)}
+td,th{border-bottom:1px solid var(--rule);padding:10px 12px;text-align:start;vertical-align:top}
+th{font-size:14px;color:var(--mut);font-weight:500}
+footer{padding:40px 0 56px;color:var(--mut);font-size:14px}
+@media(max-width:700px){.job{grid-template-columns:minmax(0,1fr);gap:4px}.tool{grid-template-columns:minmax(0,1fr)}.st{text-align:start}.yrs{font-size:11px}.ml{font-size:12px}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
+<header class="top"><div class="w">
+  <h1>เกรียงฤทธิ์ บุญสวา | อู๋ซัน</h1>
+  <p class="role">ทนายความผู้ได้รับใบอนุญาต · คดีความ สัญญา กฎหมายแรงงาน และงานกำกับดูแล · สร้างเครื่องมือ Legal Tech ที่ทีมใช้งานทุกวัน</p>
+  <p class="lead">ประสบการณ์งานกฎหมายกว่า 5 ปี: <b>ที่สำนักงานกฎหมาย 2 ปี 9 เดือน</b> ฝึกฝนวิชาชีพทนายความ รับผิดชอบในคดีแพ่ง คดีพาณิชย์ และคดีอาญา จากนั้นเป็น<b>นักกฎหมายองค์กร 3 ปี</b> ในบริษัทประกันชีวิต ให้คำปรึกษาแก่ทุกหน่วยงาน ควบคู่กับงานกฎหมาย มีความสนใจเสริมในการออกแบบและสร้างระบบอัตโนมัติที่ช่วยลดงานซ้ำซ้อนและลดความเสี่ยงด้านการปฏิบัติตามกฎหมาย</p>
+  <ul class="creds">
+    <li>ใบอนุญาตว่าความ สภาทนายความฯ (มิ.ย. 2565)</li>
+    <li>นิติศาสตรบัณฑิต มหาวิทยาลัยรามคำแหง (2563)</li>
+    <li>กำลังศึกษาหลักสูตรเนติบัณฑิต</li>
+    <li>ภาษาไทย (ภาษาแม่) · ภาษาอังกฤษ (ปานกลาง)</li>
+  </ul>
+  </div></header>
+<div class="w">
+  <div class="tl" aria-label="เส้นทางการทำงาน">
+    <h2>เส้นทางการทำงาน</h2>
+    <div class="yrs"><span>2562</span><span>2563</span><span>2564</span><span>2565</span><span>2566</span><span>2567</span><span>2568</span><span>2569</span></div>
+    <div class="row"><div class="bar b1" style="left:5%;width:4%" title="ฝึกงานด้านกฎหมาย"></div><div class="call" style="left:9%"></div><div class="cl" style="left:9%">ฝึกงาน · พ.ค. – ก.ค. 2562</div></div>
+    <div class="row"><div class="bar b2" style="left:22%;width:34%">สำนักงานกฎหมาย: คดีความและให้คำปรึกษา</div></div>
+    <div class="row"><div class="mark" style="left:42%"></div><div class="ml" style="left:42%">ได้รับใบอนุญาตทนายความ</div></div>
+    <div class="row"><div class="bar b3" style="left:57%;width:43%">นักกฎหมายองค์กร บริษัทประกันชีวิต</div></div>
+    <div class="row"><div class="mark" style="left:86%"></div><div class="ml" style="right:13.5%;padding:0 8px 0 0">ระบบแรกใช้งานจริงทั้งองค์กร</div></div>
+  </div>
+</div>
 
-  <!-- NAV -->
-  <nav>
-    <div class="nav-logo">Kriangrit Boonsawa</div>
-    <ul class="nav-links">
-      <li><a href="#about">About</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#resume">Resume</a></li>
-      <li><a href="#contact">Contact</a></li>
+<nav aria-label="หัวข้อ"><div class="w scroll">
+  <a href="#experience">ประสบการณ์</a><a href="#matters">ผลงานคดีและเรื่องเด่น</a><a href="#legaltech">Legal Tech</a><a href="#firm">สำหรับสำนักงานกฎหมาย</a><a href="#goal">เป้าหมาย 5 ปี</a><a href="#skills">ทักษะ</a>
+</div></nav>
+
+<main class="w">
+<section id="experience">
+  <h2 class="s">เริ่มจากงานศาลและงานลูกความ แล้วต่อยอดเป็นที่ปรึกษากฎหมายทั้งองค์กร</h2>
+  <p class="sub">สำนักงานกฎหมายสอนผมเรื่องวิธีพิจารณาความ พยานหลักฐาน และการดูแลลูกความ ส่วนงานองค์กรสอนให้ค้นหาทางออกของปัญหาที่อยู่บนพื้นฐานของกฎหมายและให้คำตอบที่ธุรกิจนำไปทำได้จริง ภายใต้การกำกับของหน่วยงานรัฐ</p>
+
+  <div class="job">
+    <div class="when">ส.ค. 2566 – ปัจจุบัน<br>3 ปี</div>
+    <div>
+      <h3>เจ้าหน้าที่กฎหมาย สำนักกฎหมาย</h3>
+      <p class="org">บริษัทประกันชีวิต (In-House Lawyer)</p>
+      <ul class="d">
+        <li>เป็นที่ปรึกษากฎหมายหลักของทุกหน่วยงาน ครอบคลุมกฎหมายประกันชีวิต แพ่งและพาณิชย์ แรงงาน ภาษี คุ้มครองผู้บริโภค PDPA และอื่นๆ</li>
+        <li>สอบข้อเท็จจริงและขั้นตอนงานจริงจากผู้ขอหารือ ค้นคว้าตัวบทและแนวปฏิบัติ แล้วสรุปเป็นแนวทางที่หน่วยงานทำตามได้จริง</li>
+        <li>ร่างและตรวจกรมธรรม์ สัญญาเพิ่มเติม บันทึกสลักหลัง ข้อกำหนดการขาย และระเบียบการพิจารณารับประกันภัย ปิดช่องว่างทางกฎหมายก่อนยื่นขอความเห็นชอบต่อ คปภ.</li>
+        <li>จัดทำหนังสือโต้แย้งและหนังสือชี้แจงต่อหน่วยงานรัฐในนามบริษัท และประสานกับเจ้าหน้าที่ผู้รับผิดชอบโดยตรง</li>
+        <li>ตรวจสื่อโฆษณาและกิจกรรมส่งเสริมการขายให้เป็นไปตามประกาศ คปภ. และกฎหมายคุ้มครองผู้บริโภค พร้อมยื่นขออนุญาตจัดกิจกรรม</li>
+        <li>จัดทำความเห็นของบริษัทต่อร่างกฎหมายที่เปิดรับฟังความเห็น หลังรวบรวมความเห็นจากหน่วยงานที่ได้รับผลกระทบ</li>
+        <li>ติดตามกฎหมายใหม่รายวันจากราชกิจจานุเบกษา คปภ. กรมสรรพากร และระบบกลางทางกฎหมาย ประเมินผลกระทบ และช่วยหน่วยงานปรับตัว</li>
+        <li>งานทะเบียนสาขาและใบอนุญาต: เปิด ยุบ ย้าย ควบรวมสาขา และขออนุญาตประกอบกิจการนอกสถานที่ ต่อ คปภ. กรมพัฒนาธุรกิจการค้า และกรมสรรพากร</li>
+        <li>ชี้แจงเรื่องร้องเรียนของลูกค้าที่ยื่นผ่าน คปภ. เพื่อระงับข้อพิพาท</li>
+        <li>โอนย้ายไปงานสัญญา 5 เดือน: ร่าง ตรวจ และเจรจาสัญญาเช่า สัญญาบริการ MOU และกรมธรรม์ประกันภัยกลุ่ม พร้อมจดทะเบียนและนำส่งเอกสารต่อกรมสรรพากร กรมพัฒนาธุรกิจการค้า กรมที่ดิน และสำนักงานเขต</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="job">
+    <div class="when">พ.ย. 2563 – ก.ค. 2566<br>2 ปี 9 เดือน</div>
+    <div>
+      <h3>ทนายความ / ผู้ช่วยทนายความ</h3>
+      <p class="org">สำนักงานกฎหมาย กรุงเทพฯ</p>
+      <ul class="d">
+        <li>เริ่มงานเป็นผู้ฝึกหัดงานว่าความตามข้อบังคับสภาทนายความ และได้รับใบอนุญาตให้เป็นทนายความเมื่อ มิ.ย. 2565 ระหว่างทำงาน</li>
+        <li>ว่าความในชั้นศาลด้วยตนเองในคดีไม่มีข้อพิพาท เช่น คดีร้องขอตั้งผู้จัดการมรดก</li>
+        <li>คดีแพ่งและพาณิชย์: จัดทำคำคู่ความและรวบรวมสำนวนเพื่อดำเนินคดีในศาล โดยคดีมีข้อพิพาทขนาดใหญ่มีทนายความอาวุโสเป็นผู้นำคดี</li>
+        <li>คดีอาญาชั้นสอบสวน: ให้คำปรึกษาลูกความ ร่วมพบพนักงานสอบสวน และเจรจากับคู่กรณี</li>
+        <li>ค้นคว้าตัวบทและคำพิพากษาฎีกาสนับสนุนการวางรูปคดีและการให้คำปรึกษาของทนายความเจ้าของสำนวน</li>
+        <li>ยื่นคำขอและจดทะเบียนต่อหน่วยงานราชการในนามลูกความ ติดตามความคืบหน้าคดี และแจ้งลูกความเป็นระยะ</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="job">
+    <div class="when">พ.ค. – ก.ค. 2562</div>
+    <div>
+      <h3>นักศึกษาฝึกงานด้านกฎหมาย</h3>
+      <p class="org">สมาคมทนายความแห่งประเทศไทย กรุงเทพฯ</p>
+      <ul class="d">
+        <li>ค้นคว้าข้อกฎหมายสนับสนุนการให้คำปรึกษาลูกความ ภายใต้การดูแลของทนายความพี่เลี้ยง ระหว่างเรียนปริญญาตรี</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="matters">
+  <h2 class="s">ผลงานคดีและเรื่องเด่น พร้อมข้อเท็จจริงโดยย่อ</h2>
+  <div class="cases" id="cases"></div>
+</section>
+
+<section id="legaltech">
+  <h2 class="s">เครื่องมือ Legal Tech ที่ผมออกแบบและสร้างเอง</h2>
+  <p class="sub">พัฒนาบน Google Workspace (Google Apps Script และ JavaScript) ร่วมกับ AI เช่น Gemini และ Claude ใช้เครื่องมือที่องค์กรมีอยู่แล้ว จึงไม่มีค่าไลเซนส์เพิ่ม และผมเคยเป็นวิทยากร Workshop เรื่อง OCR และระบบอัตโนมัติภายในองค์กร</p>
+  <div class="tools" id="tools"></div>
+</section>
+
+<section id="firm">
+  <div class="fit">
+    <h3>สิ่งที่ผมนำมาใช้กับสำนักงานกฎหมายได้ทันที</h3>
+    <ul>
+      <li>ระบบสร้างสัญญาและเอกสารคดีจากแบบฟอร์มมาตรฐาน ให้ทนายความเริ่มจากร่างที่เรียบร้อย</li>
+      <li>ตรวจสถานะบุคคลล้มละลายของลูกความและคู่กรณีจากประกาศทางราชการ</li>
+      <li>ระบบติดตามวันนัดและกำหนดยื่นเอกสารของทุกสำนวน</li>
+      <li>คลังความรู้กฎหมายภายในสำนักงานที่ค้นหาด้วย AI ได้</li>
+      <li>ประสบการณ์งานศาลและงานลูกความจริง เครื่องมือจึงเข้ากับวิธีทำงานของทนายความ</li>
     </ul>
-  </nav>
+  </div>
+</section>
 
-  <!-- HERO -->
-  <section id="hero">
+<section id="goal">
+  <h2 class="s">เป้าหมายใน 5 ปี</h2>
+  <div class="q"><p>เป็นทนายความที่ดูแลข้อพิพาทได้ครบทุกด้านด้วยตัวเอง ทั้งการเจรจาและงานภาคสนาม และช่วยให้องค์กรเติบโต</p></div>
+</section>
 
-    <div class="hero-panels">
-      <!-- Law side -->
-      <div class="panel panel-law">
-        <div class="panel-label">Law</div>
-        <ul class="panel-items">
-          <li><span class="icon">⚖️</span> OIC Regulatory</li>
-          <li><span class="icon">📄</span> Contract Review</li>
-          <li><span class="icon">🏛️</span> Govt. Liaison</li>
-          <li><span class="icon">💼</span> Legal Advisory</li>
-          <li><span class="icon">🔍</span> Compliance</li>
-        </ul>
-      </div>
-      <!-- Tech side -->
-      <div class="panel panel-tech">
-        <div class="panel-label">Tech</div>
-        <ul class="panel-items">
-          <li><span class="icon">⚙️</span> Google Apps Script</li>
-          <li><span class="icon">🤖</span> Gemini API</li>
-          <li><span class="icon">🔗</span> Process Automation</li>
-          <li><span class="icon">🚀</span> Production Deployed</li>
-          <li><span class="icon">📊</span> Google Workspace</li>
-        </ul>
-      </div>
-    </div>
+<section id="skills">
+  <h2 class="s">ทักษะ</h2>
+  <table class="stack">
+    <thead><tr><th>ด้าน</th><th>รายละเอียด</th></tr></thead>
+    <tbody>
+      <tr><td>คดีความ</td><td>จัดทำคำคู่ความ ค้นหาคำพิพากษาฎีกา วิเคราะห์และสรุปแนวทางการต่อสู้คดีแพ่งและพาณิชย์</td></tr>
+      <tr><td>คดีอาญา</td><td>งานชั้นสอบสวน การเจรจาและไกล่เกลี่ย</td></tr>
+      <tr><td>กฎหมายธุรกิจ</td><td>ร่าง ตรวจ และเจรจาสัญญา งานทะเบียนบริษัทและสาขา การขอความเห็นชอบจากหน่วยงานกำกับ</td></tr>
+      <tr><td>ด้านอื่น</td><td>กฎหมายแรงงาน กฎหมายล้มละลายและการตรวจสถานะลูกหนี้ การกำกับธุรกิจประกันชีวิต คุ้มครองผู้บริโภค PDPA</td></tr>
+      <tr><td>การค้นคว้า</td><td>ตัวบทกฎหมายและคำพิพากษาฎีกา</td></tr>
+      <tr><td>เทคโนโลยี</td><td>JavaScript, Google Apps Script, Google Workspace API, Gemini API, การใช้ AI กับงานกฎหมาย, OCR และระบบเอกสารอัตโนมัติ, การออกแบบ workflow และฐานข้อมูล</td></tr>
+      <tr><td>ทักษะเสริม</td><td>เจรจากับหน่วยงานภายนอก การนำเสนอและเป็นวิทยากร การทำงานข้ามหน่วยงาน</td></tr>
+    </tbody>
+  </table>
+</section>
+</main>
 
-    <div class="hero-identity">
-      <div class="hero-eyebrow">
-        <span class="eyebrow-law">Legal Officer</span>
-        <span class="eyebrow-sep">×</span>
-        <span class="eyebrow-tech">AI Systems Builder</span>
-      </div>
-      <h1 class="hero-name">Kriangrit Boonsawa</h1>
-      <p class="hero-tagline">Building AI-powered systems from inside a regulated insurance company — and shipping them to production.</p>
-      <div class="hero-ctas">
-        <a href="#projects" class="btn btn-primary">See My Work ↓</a>
-        <a href="Kriangrit_Resume_08-2026_QR_EN.pdf" class="btn btn-outline" download>Download CV</a>
-      </div>
-    </div>
+<footer class="w">เกรียงฤทธิ์ บุญสวา · พอร์ตโฟลิโองานกฎหมาย · ช่องทางติดต่ออยู่ใน CV</footer>
 
-  </section>
-
-  <!-- ABOUT -->
-  <section id="about">
-    <div class="section-wrap">
-      <div class="section-meta">
-        <div class="section-eyebrow">About</div>
-        <h2 class="section-heading">Not a developer.<br>But I ship.</h2>
-        <div class="section-rule"></div>
-      </div>
-      <div class="about-body">
-        <div class="about-text">
-          <p>
-            I'm an in-house legal officer at Ocean Life Insurance — which means I spend my days navigating
-            OIC regulations, reviewing contracts, and coordinating with government agencies.
-            <strong>That's the job description.</strong>
-          </p>
-          <p>
-            But I noticed early on that a significant portion of legal work is repetitive and process-driven.
-            So I started building systems to handle it — first small scripts, then full automation pipelines
-            using Google Apps Script and the Gemini API.
-          </p>
-          <p>
-            None of these started as official projects. They started as a personal frustration with inefficiency
-            and a willingness to figure things out. <strong>Four of them are now running in production.</strong>
-          </p>
-        </div>
-        <div class="about-aside">
-          <div class="aside-block">
-            <div class="aside-label">Experience</div>
-            <div class="aside-stat">5+</div>
-            <div class="aside-stat-sub">years in legal & compliance</div>
-          </div>
-          <div class="aside-divider"></div>
-          <div class="aside-block">
-            <div class="aside-label">Systems Built</div>
-            <div class="aside-stat">4</div>
-            <div class="aside-stat-sub">production-deployed or in dev</div>
-          </div>
-          <div class="aside-divider"></div>
-          <div class="aside-block">
-            <div class="aside-label">Currently</div>
-            <div class="aside-stat-sub" style="font-size:14px;color:var(--text)">Thai Bar Examination<br>+ Contract Gen System</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PROJECTS -->
-  <section id="projects">
-    <div class="section-wrap">
-      <div class="section-meta">
-        <div class="section-eyebrow">Work</div>
-        <h2 class="section-heading">Legal Tech Projects</h2>
-        <p class="section-sub">Automation systems built inside a regulated insurance environment — self-initiated and team.</p>
-        <div class="section-rule"></div>
-      </div>
-
-      <div class="projects-grid">
-
-        <div class="pcard">
-          <div class="pcard-top">
-            <span class="pcard-num">01</span>
-            <span class="badge deployed">Deployed</span>
-          </div>
-          <div class="pcard-name">OIC Compliance Email Automation</div>
-          <p class="pcard-desc">
-            End-to-end workflow for managing OIC policyholder verification requests. Auto-detects requests,
-            logs to a shared registry across 3 departments, and dispatches standardised responses for ~85%
-            of cases after legal review.
-          </p>
-          <div class="pcard-impact">
-            <span class="impact-chip">800+ threads</span>
-            <span class="impact-chip">~1,200 requests</span>
-            <span class="impact-chip">0 missed cases</span>
-          </div>
-          <div class="pcard-stack">
-            <span class="stack-tag">Apps Script</span>
-            <span class="stack-tag">Gmail API</span>
-            <span class="stack-tag">Google Sheets</span>
-          </div>
-        </div>
-
-        <div class="pcard">
-          <div class="pcard-top">
-            <span class="pcard-num">02</span>
-            <span class="badge in-dev">In Development</span>
-          </div>
-          <div class="pcard-name">AI-Assisted Contract Generation</div>
-          <p class="pcard-desc">
-            Trigger-based pipeline that detects contract request emails, uses Gemini API OCR to extract
-            party details, auto-populates standard templates, and runs a second AI validation pass before
-            legal sign-off. Designed to cut manual drafting time for standard agreements and reduce
-            data-entry errors, with the dual AI verification step catching discrepancies before human
-            legal review.
-          </p>
-          <div class="pcard-impact">
-            <span class="impact-chip">Full lifecycle</span>
-            <span class="impact-chip">AI validation</span>
-            <span class="impact-chip">Faster drafting</span>
-          </div>
-          <div class="pcard-stack">
-            <span class="stack-tag">Apps Script</span>
-            <span class="stack-tag">Gemini API</span>
-            <span class="stack-tag">OCR</span>
-            <span class="stack-tag">Google Docs</span>
-          </div>
-        </div>
-
-        <div class="pcard">
-          <div class="pcard-top">
-            <span class="pcard-num">03</span>
-            <span class="badge team">Team Project</span>
-          </div>
-          <div class="pcard-name">Centralised Bankruptcy Status Database</div>
-          <p class="pcard-desc">
-            Cross-functional system centralising daily bankruptcy data — previously siloed in the Legal Office
-            — into a company-wide shared lookup available to all departments before executing customer
-            transactions.
-          </p>
-          <div class="pcard-impact">
-            <span class="impact-chip">Company-wide</span>
-            <span class="impact-chip">Real-time lookup</span>
-          </div>
-          <div class="pcard-stack">
-            <span class="stack-tag">Google Sheets</span>
-            <span class="stack-tag">Apps Script</span>
-          </div>
-        </div>
-
-        <div class="pcard">
-          <div class="pcard-top">
-            <span class="pcard-num">04</span>
-            <span class="badge team">Team Project</span>
-          </div>
-          <div class="pcard-name">AI-Powered Legal Advisory Chatbot</div>
-          <p class="pcard-desc">
-            Identified that repetitive legal queries consumed significant attorney time. Compiled the full
-            archive of past advisory responses, trained a custom Gemini Gem, and deployed it as a
-            self-service tool for internal departments.
-          </p>
-          <div class="pcard-impact">
-            <span class="impact-chip">Frees attorney time</span>
-            <span class="impact-chip">Internal deployment</span>
-          </div>
-          <div class="pcard-stack">
-            <span class="stack-tag">Gemini Gem</span>
-            <span class="stack-tag">Prompt Engineering</span>
-          </div>
-        </div>
-
-        <div class="pcard">
-          <div class="pcard-top">
-            <span class="pcard-num">05</span>
-            <span class="badge in-dev">In Development</span>
-          </div>
-          <div class="pcard-name">Statutory Compliance Calendar — Regulatory Reporting Database</div>
-          <p class="pcard-desc">
-            Building a database of statutory reporting obligations the company owes to the OIC — for each
-            confirmed law, extracting the deadline rule, the exact report form required, what the report
-            must contain, the applicable penalty provision, and the receiving authority. Confirmed rules so
-            far span RBC reporting, financial position and financial statement filings, policy liability
-            calculations, and mandatory insurance fraud reporting (รายงานฉ้อฉลประกันภัย). Plan to migrate to
-            Google Sheets with an Apps Script dashboard for company-wide tracking.
-          </p>
-          <div class="pcard-impact">
-            <span class="impact-chip">6 laws confirmed</span>
-            <span class="impact-chip">Includes fraud reporting</span>
-          </div>
-          <div class="pcard-stack">
-            <span class="stack-tag">Python</span>
-            <span class="stack-tag">Google Sheets</span>
-            <span class="stack-tag">Apps Script (planned)</span>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- RESUME -->
-  <section id="resume">
-    <div class="section-wrap">
-      <div class="section-meta">
-        <div class="section-eyebrow">Background</div>
-        <h2 class="section-heading">Resume</h2>
-        <p class="section-sub">Full work history, education, and skills. Or <a href="Kriangrit_Resume_08-2026_QR_EN.pdf" download style="color:var(--accent)">download the PDF</a>.</p>
-        <div class="section-rule"></div>
-      </div>
-
-      <div class="accordion">
-
-        <!-- Work Experience -->
-        <div class="acc-item open">
-          <button class="acc-trigger" onclick="toggleAcc(this)">
-            <div class="acc-left">
-              <div class="acc-icon">💼</div>
-              <div>
-                <div class="acc-title">Work Experience</div>
-                <div class="acc-sub">3 positions · 2019 – Present</div>
-              </div>
-            </div>
-            <span class="acc-arrow">▾</span>
-          </button>
-          <div class="acc-body">
-
-            <div class="rjob">
-              <div class="rjob-hd">
-                <div>
-                  <div class="rjob-title">Legal Officer</div>
-                  <div class="rjob-company">Ocean Life Insurance Public Company Limited · Legal Office</div>
-                </div>
-                <div class="rjob-period">August 2023 – Present</div>
-              </div>
-              <div class="rsub">Consultant Section — Core Responsibilities</div>
-              <ul class="rul">
-                <li>Monitor daily legal and regulatory developments affecting the company's business; run gap analysis against internal policy and prepare impact summaries to key stakeholders, tracking each item through to closure within required timelines.</li>
-                <li>Use AI tools to summarise new and amended regulations and generate internal-facing infographics for regulatory updates; review and verify each output for legal accuracy before distribution to stakeholders.</li>
-                <li>Provide legal advisory to various departments within the organisation on regulatory matters, internal policies, and compliance requirements.</li>
-                <li>Provide legal opinions on new insurance product development prior to submission for approval to the regulator (OIC).</li>
-                <li>Review and provide opinions on product-related documents for internal use.</li>
-                <li>Review advertising and PR materials for compliance with relevant regulations prior to publication.</li>
-                <li>Serve as a primary legal point of contact for internal business units, responding to day-to-day legal inquiries across the organisation, covering operational, HR, and commercial matters.</li>
-                <li>Investigate and coordinate formal resolution of customer complaints filed with the OIC — gathering case facts, assessing merit, and drafting responses that protect the company's interests.</li>
-                <li>Coordinate company registration filings and submissions to government agencies including the DBD, Revenue Department, and District Office.</li>
-              </ul>
-              <div class="rsub">Contract Section (Secondment, 5 months)</div>
-              <ul class="rul">
-                <li>Drafted, reviewed, and negotiated approximately 80–100 corporate contracts including lease agreements, service agreements, MOUs, and group insurance policies.</li>
-                <li>Coordinated corporate registrations and filings with government agencies: Revenue Department, DBD, Land Department, and District Office.</li>
-                <li>Conducted legal research and provided advisory opinions on contract terms and internal company regulations.</li>
-              </ul>
-            </div>
-
-            <div class="rjob">
-              <div class="rjob-hd">
-                <div>
-                  <div class="rjob-title">Paralegal</div>
-                  <div class="rjob-company">Vichit Law Office</div>
-                </div>
-                <div class="rjob-period">November 2019 – July 2023</div>
-              </div>
-              <ul class="rul">
-                <li>Prepared legal pleadings and compiled comprehensive case files for civil and commercial court proceedings.</li>
-                <li>Managed registration submissions and applications to government agencies on behalf of clients.</li>
-                <li>Conducted legal research supporting attorney consultations, case strategy, and client advisory.</li>
-              </ul>
-            </div>
-
-            <div class="rjob">
-              <div class="rjob-hd">
-                <div>
-                  <div class="rjob-title">Legal Intern</div>
-                  <div class="rjob-company">Lawyer Association of Thailand</div>
-                </div>
-                <div class="rjob-period">April 2021 – September 2021</div>
-              </div>
-              <ul class="rul">
-                <li>Performed legal research to support client consultations under supervising attorneys.</li>
-                <li>Gained practical experience in legal advice and individual client counseling.</li>
-              </ul>
-            </div>
-
-          </div>
-        </div>
-
-        <!-- Education -->
-        <div class="acc-item">
-          <button class="acc-trigger" onclick="toggleAcc(this)">
-            <div class="acc-left">
-              <div class="acc-icon">🎓</div>
-              <div>
-                <div class="acc-title">Education &amp; Certifications</div>
-                <div class="acc-sub">LL.B. · Lawyer License · Bar Examination</div>
-              </div>
-            </div>
-            <span class="acc-arrow">▾</span>
-          </button>
-          <div class="acc-body">
-            <div class="edu-row">
-              <div>
-                <div class="edu-deg">Bachelor of Laws (LL.B.)</div>
-                <div class="edu-inst">Ramkhamhaeng University · GPA 2.54</div>
-              </div>
-              <div class="edu-yr">Jul 2020</div>
-            </div>
-            <div class="edu-row">
-              <div>
-                <div class="edu-deg">Lawyer License</div>
-                <div class="edu-inst">The Lawyers Council of Thailand</div>
-              </div>
-              <div class="edu-yr">Jun 2022</div>
-            </div>
-            <div class="edu-row">
-              <div>
-                <div class="edu-deg">Barrister-at-Law Program (Thai Bar Examination)</div>
-                <div class="edu-inst">Institute of Legal Education, Thai Bar Association</div>
-              </div>
-              <div class="edu-yr">Currently Enrolled</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Skills -->
-        <div class="acc-item">
-          <button class="acc-trigger" onclick="toggleAcc(this)">
-            <div class="acc-left">
-              <div class="acc-icon">🛠️</div>
-              <div>
-                <div class="acc-title">Skills</div>
-                <div class="acc-sub">Legal · Technical · Languages</div>
-              </div>
-            </div>
-            <span class="acc-arrow">▾</span>
-          </button>
-          <div class="acc-body">
-            <div class="skill-rows">
-              <div class="skill-row">
-                <div class="skill-label">Languages</div>
-                <div class="skill-chips">
-                  <span class="skill-chip">Thai (Native)</span>
-                  <span class="skill-chip">English — Conversational</span>
-                  <span class="skill-chip">Reading / Writing Proficient</span>
-                </div>
-              </div>
-              <div class="skill-row">
-                <div class="skill-label">Legal</div>
-                <div class="skill-chips">
-                  <span class="skill-chip">OIC Regulatory</span>
-                  <span class="skill-chip">Contract Drafting &amp; Review</span>
-                  <span class="skill-chip">Legal Advisory</span>
-                  <span class="skill-chip">Legal Research</span>
-                  <span class="skill-chip">Govt. Liaison</span>
-                  <span class="skill-chip">Compliance Monitoring</span>
-                  <span class="skill-chip">Regulatory Reporting</span>
-                </div>
-              </div>
-              <div class="skill-row">
-                <div class="skill-label">Technical</div>
-                <div class="skill-chips">
-                  <span class="skill-chip">JavaScript</span>
-                  <span class="skill-chip">Google Apps Script</span>
-                  <span class="skill-chip">Gemini API</span>
-                  <span class="skill-chip">AI Tools</span>
-                  <span class="skill-chip">Process Automation</span>
-                  <span class="skill-chip">MS Office</span>
-                </div>
-              </div>
-              <div class="skill-row">
-                <div class="skill-label">Soft Skills</div>
-                <div class="skill-chips">
-                  <span class="skill-chip">Presentation</span>
-                  <span class="skill-chip">Active Listening</span>
-                  <span class="skill-chip">Critical Thinking</span>
-                  <span class="skill-chip">Adaptability</span>
-                  <span class="skill-chip">Cross-functional Coordination</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section id="contact">
-    <div class="section-wrap">
-      <div class="section-meta">
-        <div class="section-eyebrow">Contact</div>
-        <h2 class="section-heading">Let's Connect</h2>
-        <p class="section-sub">Open to conversations about legal tech, AI automation, and in-house legal roles.</p>
-        <div class="section-rule"></div>
-      </div>
-      <div class="contact-links">
-        <a href="mailto:Kriangrit.Bsw@gmail.com" class="contact-chip">✉ Kriangrit.Bsw@gmail.com</a>
-        <a href="tel:0949399251" class="contact-chip">📞 094-939-9251</a>
-        <a href="Kriangrit_Resume_08-2026_QR_EN.pdf" class="contact-chip" download>⬇ Download CV (PDF)</a>
-      </div>
-      <div class="footer-foot">Kriangrit Boonsawa · Bangkok, Thailand · 2025</div>
-    </div>
-  </section>
-
-  <script>
-    function toggleAcc(trigger) {
-      trigger.closest('.acc-item').classList.toggle('open');
-    }
-  </script>
-
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cases=[{"t": "กฎหมายแรงงาน · งานองค์กร", "h": "โต้แย้งคำสั่งของสำนักงานสวัสดิการและคุ้มครองแรงงานจังหวัด", "f": "สำนักงานสวัสดิการและคุ้มครองแรงงานจังหวัดแห่งหนึ่งมีคำสั่งให้สำนักงานสาขาของบริษัทต้องจัดให้มีเจ้าหน้าที่ความปลอดภัยในการทำงาน (จป.) ระดับบริหาร", "d": "รวบรวมข้อเท็จจริงจากฝ่ายทรัพยากรบุคคลและผู้จัดการสาขา ตรวจกฎกระทรวง แล้วพบว่าจำนวนลูกจ้างของสาขายังไม่ถึงเกณฑ์ จึงทำหนังสือโต้แย้งและประสานกับเจ้าหน้าที่ผู้รับผิดชอบโดยตรง", "o": "หน่วยงานยกเลิกคำสั่ง"}, {"t": "คดีอาญา · สำนักงานกฎหมาย", "h": "ยุติเรื่องได้ตั้งแต่ชั้นสอบสวน", "f": "ลูกความถูกร้องทุกข์ในคดีอาญา และเรื่องยังอยู่ในชั้นสอบสวนของพนักงานสอบสวน", "d": "ให้คำปรึกษาลูกความ ร่วมพบพนักงานสอบสวน เจรจากับผู้ร้องทุกข์ และแจ้งความร้องทุกข์ดำเนินคดีกับคู่กรณีเพื่อเพิ่มอำนาจต่อรอง", "o": "คู่กรณีทั้งสองฝ่ายต่างถอนคำร้องทุกข์ เรื่องยุติโดยไม่ต้องให้ศาลพิพากษา"}, {"t": "มรดก · สำนักงานกฎหมาย", "h": "คดีร้องขอตั้งผู้จัดการมรดก", "f": "ครอบครัวต้องการคำสั่งศาลตั้งผู้จัดการมรดกของผู้ตาย โดยไม่มีผู้คัดค้าน", "d": "จัดทำคำร้องและพยานหลักฐาน ว่าความในศาลด้วยตนเอง และถามพยานในวันนัดไต่สวน", "o": "ดูแลตั้งแต่ยื่นคำร้องจนถึงวันไต่สวนในฐานะทนายความผู้ว่าความ"}, {"t": "ครอบครัว · สำนักงานกฎหมาย", "h": "คดีฟ้องขอให้รับรองบุตร และเรียกค่าอุปการะเลี้ยงดู", "f": "ลูกความถูกฟ้องขอให้รับรองเด็กเป็นบุตรโดยชอบด้วยกฎหมายและเรียกค่าอุปการะเลี้ยงดู", "d": "จัดทำคำให้การ ค้นคว้าคำพิพากษาฎีกาสนับสนุนการวางรูปคดี และไกล่เกลี่ยเจรจาต่อรองในชั้นศาล", "o": "คู่กรณีต่างยอมความกันในชั้นเจรจาไกล่เกลี่ย และศาลพิพากษาตามยอม"}, {"t": "งานกำกับดูแล · งานองค์กร", "h": "โครงการสนับสนุนการขายระดับองค์กร", "f": "บริษัทเริ่มโครงการสนับสนุนการขายที่เกี่ยวข้องหลายหน่วยงาน และกระบวนการเสนอขายต้องได้รับความเห็นชอบจาก คปภ.", "d": "เป็นฝ่ายกฎหมายในคณะทำงานตั้งแต่ต้นจนจบ วิเคราะห์ความเสี่ยงทางกฎหมาย ออกแบบขั้นตอนงานของแต่ละหน่วยงานและเอกสารโครงการ และดำเนินการจนได้รับความเห็นชอบ", "o": "คปภ. เห็นชอบกระบวนการ และหน่วยงานเจ้าของเรื่องดำเนินการต่อได้เอง"}, {"t": "สัญญา · งานองค์กร", "h": "โอนย้ายไปงานสัญญา 5 เดือน", "f": "หน่วยงานสัญญาต้องการกำลังเสริมในงานสัญญาธุรกิจของบริษัท", "d": "ร่าง ตรวจ และเจรจาสัญญาเช่า สัญญาบริการ MOU และกรมธรรม์ประกันภัยกลุ่ม พร้อมจดทะเบียนและนำส่งเอกสารต่อหน่วยงานราชการ", "o": "สัญญาและงานทะเบียนเสร็จครบในช่วงที่ประจำ"}, {"t": "ปรับกระบวนการ · งานองค์กร", "h": "แก้ขั้นตอนงานไปพร้อมกับให้คำปรึกษา", "f": "หน่วยงานที่มาขอคำปรึกษามักมีขั้นตอนที่ไม่เป็นไปตามกฎหมายหรือทำซ้ำซ้อน", "d": "ใช้ช่วงสอบข้อเท็จจริงของแต่ละเรื่องไล่ดูขั้นตอนงาน ชี้จุดที่ไม่ถูกกฎหมายหรือซ้ำซ้อน และเสนอขั้นตอนที่กระชับและถูกต้อง", "o": "หน่วยงานได้ทั้งคำตอบทางกฎหมายและขั้นตอนงานที่ดีขึ้น"}];
+document.getElementById('cases').innerHTML=cases.map(c=>`<article class="case"><p class="tag">${esc(c.t)}</p><h3>${esc(c.h)}</h3><dl><dt>ข้อเท็จจริง</dt><dd>${esc(c.f)}</dd><dt>สิ่งที่ผมทำ</dt><dd>${esc(c.d)}</dd></dl><dl class="out"><dt>ผลลัพธ์</dt><dd>${esc(c.o)}</dd></dl></article>`).join('');
+const tools=[{"h": "ระบบจัดการคำขอตรวจสอบข้อมูลกรมธรรม์จากหน่วยงานกำกับ", "s": "live", "l": "ใช้งานจริงตั้งแต่ ธ.ค. 2568", "p": "คปภ. ส่งคำขอตรวจสอบข้อมูลมาบ่อย ระบบตรวจจับอีเมลเหล่านั้นอัตโนมัติ บันทึกแต่ละคำขอลงฐานข้อมูลเดียวที่ 3 ทีมใช้ร่วมกัน และร่างคำตอบมาตรฐานให้คำขอส่วนใหญ่ เจ้าหน้าที่แค่ตรวจแล้วส่ง ผู้ใช้ให้คะแนนความพึงพอใจสูงมาก", "f": ["อีเมลจาก คปภ.", "ตรวจจับอัตโนมัติ", "บันทึกร่วม", "ร่างคำตอบ", "เจ้าหน้าที่ตรวจและส่งอีเมลตอบกลับ"]}, {"h": "ฐานข้อมูลตรวจสอบบุคคลล้มละลาย", "s": "live", "l": "ใช้งานจริงในทีม", "p": "ดึงประกาศเจ้าพนักงานพิทักษ์ทรัพย์จากเว็บไซต์กรมบังคับคดีทุกวันเข้าฐานข้อมูลกลาง พร้อม Web App ให้ทุกหน่วยงานตรวจสถานะคู่สัญญาได้เองก่อนทำนิติกรรม ช่วยประหยัดเวลาและลดความเสี่ยงในการทำนิติกรรมกับบุคคลที่มีสถานะทางคดีล้มละลาย", "f": ["ประกาศรายวัน", "ฐานข้อมูลกลาง", "ค้นผ่าน Web App", "ตรวจก่อนทำธุรกรรม"]}, {"h": "AI Chatbot ตอบข้อหารือกฎหมายภายในองค์กร", "s": "live", "l": "ใช้งานจริงในทีม", "p": "สร้างจากคลังคำตอบข้อหารือของสำนักกฎหมาย ให้หน่วยงานหาคำตอบของคำถามที่พบบ่อยได้เอง นักกฎหมายจึงตอบซ้ำน้อยลงและมีเวลาให้ประเด็นที่ซับซ้อนกว่า", "f": ["คลังคำตอบเดิม", "ค้นหาได้", "ตอบเองได้"]}, {"h": "ระบบร่างสัญญามาตรฐาน", "s": "dev", "l": "อยู่ระหว่างพัฒนา", "p": "รับคำขอทำสัญญาทางอีเมล ใช้ AI อ่านเอกสารแนบเพื่อดึงข้อมูลคู่สัญญาและทรัพย์สิน แล้วกรอกลงแบบฟอร์มสัญญามาตรฐาน สร้างร่างสัญญา ให้คนตรวจอีกชั้นก่อนส่งออกให้ฝ่ายงาน", "f": ["คำขอทางอีเมล", "AI อ่านเอกสาร", "กรอกแบบฟอร์มอัตโนมัติ", "คนยืนยัน", "สร้างร่างสัญญา", "ส่งออกหาฝ่ายงานเจ้าของสัญญา"]}, {"h": "Compliance Calendar", "s": "dev", "l": "อยู่ระหว่างพัฒนา", "p": "ฐานข้อมูลกำหนดเวลาส่งรายงานตามกฎหมายทุกฉบับที่ผูกพันบริษัท ระบุมาตรา สิ่งที่ต้องทำ กำหนดเวลา โทษ และหน่วยงานรับเรื่อง ครอบคลุมกฎหมายกำกับธุรกิจ ภาษี แรงงาน AML PDPA และคุ้มครองผู้บริโภค พร้อมเตือนล่วงหน้าไม่ให้พลาดกำหนด", "f": ["รวบรวมหน้าที่ส่งรายงานตามกฎหมาย", "จัดทำเป็น Compliance Calendar แสดงให้เห็นหน้าที่ส่งรายงานตามกฎหมายตลอดทั้งปี", "เตือนล่วงหน้าเมื่อใกล้ถึงกำหนดส่ง"]}, {"h": "ระบบบริหารทรัพย์สินและวิเคราะห์ผู้ถือหุ้น", "s": "proto", "l": "ต้นแบบ / ข้อเสนอโครงการ", "p": "ระบบติดตามสถานะที่ดินและภาระภาษีของทรัพย์สินบริษัท พร้อม Dashboard จัดลำดับความเสี่ยง และเครื่องมือสืบค้นความเชื่อมโยงผู้ถือหุ้นในกลุ่มบริษัท สำหรับตรวจสอบบุคคลที่เกี่ยวโยงกัน", "f": ["สถานะที่ดิน", "ภาระภาษี", "Dashboard ความเสี่ยง", "ความเชื่อมโยงผู้ถือหุ้น"]}, {"h": "e-book ประมวลกฎหมายพร้อมหมายเหตุ (โปรเจกต์ส่วนตัว)", "s": "dev", "l": "โปรเจกต์ส่วนตัว", "p": "e-book ประมวลกฎหมายไทยพร้อมบันทึกของผมเอง โดยใช้ AI agent ดึงตัวบท เป้าหมายคือพัฒนาเป็นแพลตฟอร์มที่แชร์บันทึกและคำพิพากษาฎีกาไว้ใต้แต่ละมาตราได้", "f": ["ตัวบท", "บันทึกของผม", "ฎีการายมาตรา"]}];
+const cls={live:'live',dev:'dev',proto:'proto'};
+document.getElementById('tools').innerHTML=tools.map(t=>`<div class="tool"><div><h3>${esc(t.h)}</h3><p>${esc(t.p)}</p><ul class="flow">${t.f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div class="st"><span class="${cls[t.s]}">${esc(t.l)}</span></div></div>`).join('');
+}
+</script>
 </body>
 </html>
