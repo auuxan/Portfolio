@@ -3,13 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>เกรียงฤทธิ์ บุญสวา: พอร์ตโฟลิโองานกฎหมาย</title>
 <meta name="claude:search" content="A one-page legal portfolio in Thai for a Thai lawyer, covering law-office litigation work, in-house work at a life insurer, selected matters as cards with facts, role and outcome, and legal-tech tools he built. Plain navy and white design with a navy header band and a career timeline. Similar to a CV or lawyer's profile page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1626);--panel:light-dark(#f3f6fa,#15213a);--ink:light-dark(#13233f,#e8edf5);--mut:light-dark(#4f5d74,#9fb0c9);--rule:light-dark(#d3dbe6,#2a3a58);--acc:#1b3a6b;--acc2:light-dark(#1b3a6b,#8fb0e3);--navy:#13233f;--or:light-dark(#e8761e,#f29a4a);--ort:light-dark(#b4500e,#f5a05a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#ffffff;--panel:#f3f6fa;--ink:#13233f;--mut:#4f5d74;--rule:#d3dbe6;--acc2:#1b3a6b;--or:#e8761e;--ort:#b4500e;--acc:#1b3a6b;--navy:#13233f}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0d1626;--panel:#15213a;--ink:#e8edf5;--mut:#9fb0c9;--rule:#2a3a58;--acc2:#8fb0e3;--or:#f29a4a;--ort:#f5a05a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0d1626;--panel:#15213a;--ink:#e8edf5;--mut:#9fb0c9;--rule:#2a3a58;--acc2:#8fb0e3;--or:#f29a4a;--ort:#f5a05a}}
+html{background:var(--bg)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Sarabun,"Leelawadee UI",Tahoma,sans-serif;overflow-x:clip}
 html{scroll-padding-top:72px}
