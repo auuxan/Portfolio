@@ -63,9 +63,13 @@ ul.d{margin:0;padding-left:20px}ul.d li::marker,.fit li::marker{color:var(--or)}
 .tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,150px);gap:16px;border-bottom:1px solid var(--rule);padding:18px 0}
 .tool h3{margin:0 0 6px;font-size:19px}
 .tool p{margin:0 0 8px;max-width:72ch}
-.flow{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0;padding:0;list-style:none;font-size:14px}
-.flow li{background:var(--bg);border:1px solid var(--rule);padding:3px 9px;border-radius:3px}
-.flow li+li::before{content:"→ ";color:var(--ort)}
+.flow{display:flex;margin:14px 0 6px;padding:0;list-style:none;font-size:14px;line-height:1.4}
+.flow li{flex:1 1 0;position:relative;padding:22px 6px 0;text-align:center}
+.flow li::before{content:"";position:absolute;z-index:1;top:3px;left:50%;width:13px;height:13px;margin-left:-6.5px;border-radius:50%;background:var(--bg);border:3px solid var(--or)}
+.flow li:first-child::before,.flow li:last-child::before{background:var(--or)}
+.flow li::after{content:"";position:absolute;top:8px;left:50%;width:100%;height:3px;background:var(--or);opacity:.4}
+.flow li:last-child::after{display:none}
+@media(max-width:600px){.flow{display:block}.flow li{text-align:start;padding:0 0 12px 26px}.flow li::before{left:0;margin-left:0;top:5px}.flow li::after{top:12px;left:5px;width:3px;height:100%}}
 .st{font-size:14px;font-weight:500;text-align:end}
 .st span{display:inline-block;padding:4px 10px;border-radius:3px}
 .live{background:var(--acc);color:#fff}.dev{border:1px solid var(--ink)}.proto{border:1px dashed var(--mut);color:var(--mut)}
@@ -100,7 +104,7 @@ footer{padding:40px 0 56px;color:var(--mut);font-size:14px}
 </div>
 <header class="top"><div class="w">
   <h1>เกรียงฤทธิ์ บุญสวา | อู๋ซัน</h1>
-  <p class="role">ทนายความผู้ได้รับใบอนุญาต · คดีความ สัญญา กฎหมายแรงงาน และงานกำกับดูแล · สร้างเครื่องมือ Legal Tech ที่ทีมใช้งานทุกวัน</p>
+  <p class="role">นักกฎหมาย · งานที่ปรึกษาและข้อพิพาท · ทนายความผู้ได้รับใบอนุญาต · สร้างเครื่องมือ Legal Tech ที่ทีมใช้งานทุกวัน</p>
   <p class="lead">ประสบการณ์งานกฎหมายกว่า 5 ปี: <b>ที่สำนักงานกฎหมาย 2 ปี 9 เดือน</b> ฝึกฝนวิชาชีพทนายความ รับผิดชอบในคดีแพ่ง คดีพาณิชย์ และคดีอาญา จากนั้นเป็น<b>นักกฎหมายองค์กร 3 ปี</b> ในบริษัทประกันชีวิต ให้คำปรึกษาแก่ทุกหน่วยงาน ควบคู่กับงานกฎหมาย มีความสนใจเสริมในการออกแบบและสร้างระบบอัตโนมัติที่ช่วยลดงานซ้ำซ้อนและลดความเสี่ยงด้านการปฏิบัติตามกฎหมาย</p>
   <ul class="creds">
     <li>ใบอนุญาตว่าความ สภาทนายความฯ (มิ.ย. 2565)</li>
@@ -122,7 +126,7 @@ footer{padding:40px 0 56px;color:var(--mut);font-size:14px}
 </div>
 
 <nav aria-label="หัวข้อ"><div class="w scroll">
-  <a href="#experience">ประสบการณ์</a><a href="#matters">ผลงานคดีและเรื่องเด่น</a><a href="#legaltech">Legal Tech</a><a href="#firm">สำหรับสำนักงานกฎหมาย</a><a href="#goal">เป้าหมาย 5 ปี</a><a href="#skills">ทักษะ</a>
+  <a href="#experience">ประสบการณ์</a><a href="#matters">ผลงานคดีและเรื่องเด่น</a><a href="#legaltech">Legal Tech</a><a href="#firm">สิ่งที่นำไปใช้ได้</a><a href="#goal">เป้าหมาย 5 ปี</a><a href="#skills">ทักษะ</a>
 </div></nav>
 
 <main class="w">
@@ -191,13 +195,13 @@ footer{padding:40px 0 56px;color:var(--mut);font-size:14px}
 
 <section id="firm">
   <div class="fit">
-    <h3>สิ่งที่ผมนำมาใช้กับสำนักงานกฎหมายได้ทันที</h3>
+    <h3>สิ่งที่ผมนำไปใช้กับงานใหม่ได้ทันที</h3>
     <ul>
-      <li>ระบบสร้างสัญญาและเอกสารคดีจากแบบฟอร์มมาตรฐาน ให้ทนายความเริ่มจากร่างที่เรียบร้อย</li>
-      <li>ตรวจสถานะบุคคลล้มละลายของลูกความและคู่กรณีจากประกาศทางราชการ</li>
-      <li>ระบบติดตามวันนัดและกำหนดยื่นเอกสารของทุกสำนวน</li>
-      <li>คลังความรู้กฎหมายภายในสำนักงานที่ค้นหาด้วย AI ได้</li>
-      <li>ประสบการณ์งานศาลและงานลูกความจริง เครื่องมือจึงเข้ากับวิธีทำงานของทนายความ</li>
+      <li>ประสบการณ์ทั้งงานคดีความในสำนักงานกฎหมาย และงานที่ปรึกษากฎหมายในองค์กร ตั้งแต่ให้คำปรึกษา ร่างและตรวจสัญญา ไปจนถึงติดต่อหน่วยงานรัฐ</li>
+      <li>ออกแบบ workflow การจัดทำสัญญาและเอกสารมาตรฐาน เพื่อลดระยะเวลาการทำงาน</li>
+      <li>วางขั้นตอนตรวจสอบความเสี่ยงของคู่สัญญาก่อนทำนิติกรรม</li>
+      <li>จัดระบบติดตามกำหนดเวลาตามกฎหมาย ไม่ให้งานตกหล่น</li>
+      <li>นำ AI มาช่วยค้นคว้าและจัดการความรู้ด้านกฎหมายในองค์กร</li>
     </ul>
   </div>
 </section>
